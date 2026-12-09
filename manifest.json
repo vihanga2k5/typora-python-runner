@@ -1,0 +1,7 @@
+{
+  "id": "python-runner",
+  "name": "Python Runner",
+  "description": "Run Python code blocks in Typora using Pyodide.",
+  "version": "0.2.0",
+  "platforms": ["darwin", "win32", "linux"]
+}
