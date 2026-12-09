@@ -27,7 +27,7 @@ Restart Typora or open a new Typora window after installing. Create a fenced cod
 
 ## Python and input
 
-The runner loads Pyodide and packages from a CDN, so it needs internet access. Python executes inside a web worker in Typora, not in your locally installed Python environment. Local Python packages and arbitrary filesystem access are not automatically available; package compatibility depends on Pyodide.
+The runner loads Pyodide and packages from a CDN, so it needs internet access. Python executes inside a web worker in Typora, not in your locally installed Python environment. The plugin does not automatically use packages installed in your Mac’s Python environment, and not every Python library works in Pyodide. While a plotting library may import, the plugin currently displays text output; plot display has not been verified. Arbitrary filesystem access is not automatically available.
 
 To use `input()`, start the included helper with local Python 3 in a terminal and leave it running:
 
@@ -39,4 +39,37 @@ The helper listens on `127.0.0.1:49738`. Without it, blocks that call `input()` 
 
 ## Importing notebooks
 
-Open a new empty note, click **Import .ipynb**, paste the notebook's full path, and press Enter. Save the resulting note as a Markdown file. The original notebook is not changed. Notebook conversion is not a complete round trip: unsupported output formats may be omitted, and notebook metadata is not preserved.
+Open a new empty note, click **Import .ipynb**, paste the notebook's full path, and press Enter. On macOS, you can also right-click an `.ipynb` file in Finder and choose **Open With → Typora**. Save the resulting note as a Markdown file. The original notebook is not changed. Notebook conversion is not a complete round trip: unsupported output formats may be omitted, and notebook metadata is not preserved.
+
+## See it in action
+
+A Python function uses a loop to calculate Fibonacci numbers, with its output underneath:
+
+![A Python Fibonacci function using a loop and displaying its output](images/function-example.png)
+
+Use the play button or **Shift+Enter** to run a block. The output appears below it, and line numbers continue across shared blocks.
+
+Shared blocks remember variables, while the isolated block in between uses its own session:
+
+![Two shared Python blocks surrounding an isolated block, showing their outputs](images/shared-blocks.png)
+
+Import supported libraries such as NumPy:
+
+![A NumPy calculation and its output](images/library-example.png)
+
+Python errors appear below the block:
+
+![A division by zero error displayed below a Python block](images/error-example.png)
+
+Use the toolbar to run all blocks, restart the session and run them again, reset the session, clear outputs, or import a notebook:
+
+![The Python Runner toolbar in the Typora editor](images/session-controls.png)
+
+With the optional local helper running, `input()` opens a field below the block:
+
+![A Python block waiting for a name](images/input-prompt.png)
+![The result after the input is submitted](images/input-result.png)
+
+Import a Jupyter notebook into an empty note by pasting its full path:
+
+![The Jupyter notebook import dialog](images/import-notebook.png)
